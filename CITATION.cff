@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification artifact, please cite it as below."
+title: "Additive Cubes Are Avoidable over {0, 1, 3} and {0, 2, 3}: Formal Proof in Lean 4"
+authors:
+  - family-names: Wang
+    given-names: Haotian
+repository-code: "https://github.com/Vvynot/additive-cubes-013"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+keywords:
+  - combinatorics on words
+  - additive cubes
+  - avoidability
+  - Lean 4
+  - formal verification
