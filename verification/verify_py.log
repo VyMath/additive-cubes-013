@@ -1,0 +1,20 @@
+=== Initializing 50-digit rigorous interval-arithmetic spectral data ===
+Init time: 0.63s
+  lambda1 in [1.69028449461661358, 1.69028449461661358]
+  lambda2 in [-1.50506841362147219, -1.50506841362147219]
+  |lambda3| in [0.626963091852826557, 0.626963091852826557]
+  C3_up = 1.36415594434798
+  kappa1_up = 0.620606705677734, kappa2_up = 0.268179800672777
+  C1_base_up = 0.899059316148223, C2_base_up = 0.530977177428021
+
+[PASS] NEW_{0,1,3}_CERTIFIED: certified=True (expected=True) | {'H0': True, 'T': True, 'det_phi': 39.94539, '|S|': 1595, '|F0|': 243, 'min_F0_gap': '5.90e-04', 'C1_up': 0.899059, 'C2_up': 0.604084, '|U|': 569, 'min_excl_gap': '1.36e-03', '|R|': 102519, 'depth': 23, 'time_s': 4.179}
+[PASS] COMPLEMENT_{0,2,3}_CERTIFIED: certified=True (expected=True) | {'H0': True, 'T': True, 'det_phi': -39.94539, '|S|': 1595, '|F0|': 243, 'min_F0_gap': '5.90e-04', 'C1_up': 0.899059, 'C2_up': 0.604084, '|U|': 569, 'min_excl_gap': '1.36e-03', '|R|': 102519, 'depth': 23, 'time_s': 4.249}
+[PASS] NEGATIVE_CONTROL_ENERGY2_{0,1,3}: certified=False (expected=False) | {'H0': True, 'T': True, 'det_phi': 35.925136, '|S|': 1213, '|F0|': 201, 'min_F0_gap': '5.90e-04', 'C1_up': 0.899059, 'C2_up': 0.530977, '|U|': 497, 'min_excl_gap': '2.58e-04', '|R|': 51974, 'depth': 10, 'hit': ((0, 4, 4, 0), (-1, 0, -1, 0), (0, 0, 1, 1)), 'time_s': 3.935}
+[PASS] BENCHMARK_JR26_tau1_{0,1,2,3}: certified=True (expected=True) | {'H0': True, 'T': True, 'det_phi': -4.138756, '|S|': 43, '|F0|': 67, 'min_F0_gap': '7.95e-03', 'C1_up': 0.899059, 'C2_up': 0.530977, '|U|': 497, 'min_excl_gap': '2.58e-04', '|R|': 78340, 'depth': 22, 'time_s': 3.789}
+[PASS] BENCHMARK_Jamet26_bar_tau_1_4_{0,1,4}: certified=True (expected=True) | {'H0': True, 'T': True, 'det_phi': 14.730113, '|S|': 359, '|F0|': 149, 'min_F0_gap': '6.17e-03', 'C1_up': 0.899059, 'C2_up': 0.580454, '|U|': 549, 'min_excl_gap': '5.43e-04', '|R|': 96616, 'depth': 23, 'time_s': 3.909}
+[PASS] NEGATIVE_CONTROL_Jamet26_tau_1_4_FAIL: certified=False (expected=False) | {'H0': True, 'T': True, 'det_phi': -14.167353, '|S|': 393, '|F0|': 167, 'min_F0_gap': '2.13e-03', 'C1_up': 0.899059, 'C2_up': 0.580454, '|U|': 549, 'min_excl_gap': '5.43e-04', '|R|': 47506, 'depth': 9, 'hit': ((3, 1, 4, 1), (-1, 2, -1, 0), (1, -2, 1, 1)), 'time_s': 3.995}
+
+=== Empirical sanity check on first 100,000 letters of tau(w) ===
+Checked n=100000 letters of tau(w) over {0,1,3} in 3.42s: cube_found=False
+
+ALL RIGOROUS CHECKS PASSED 100%!
