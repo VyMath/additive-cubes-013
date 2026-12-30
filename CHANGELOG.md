@@ -2,6 +2,10 @@
 
 Git history and `v1.0.0` are preserved unmodified. All corrections are disclosed via new commits and versioned releases.
 
+## [1.2.0] - 2026-12-30
+- Corrected the compression-ratio statistical accounting across `README.md`, `RESULTS.md`, `CITATION.cff`, and `.zenodo.json`: replaced unqualified `"100× (102,519 → 998)"` wording with exact unified metrics (**13.97×** total certificate states `102,519 → 7,339`, **21.6×** total BST keys `22,328 → 1,032`, **332×** vs. Lean's decoupled product `2,438,723 → 7,339`, and **102.7×** on 2D `rbTree` alone only when paired with `6,341` required 1D states).
+- Updated `AUTHORS.md` and metadata to transparently state AI-agent proof/formalization/auditing under human project organization and maintenance (`Haotian Wang`), with no external human mathematician peer review. No changes to `AdditiveCubes013.lean`.
+
 ## [1.1.1] - 2026-12-30
 - Transferred repository from `Vvynot/additive-cubes-013` to `VyMath/additive-cubes-013` (GitHub permanently redirects the original URL; full commit and prior release history preserved unchanged).
 - Added `.zenodo.json` (`upload_type: "software"`, MIT license, scope boundaries, provenance, and AI-role disclosure) and updated `CITATION.cff` / `README.md` / `REPRODUCIBILITY.md` to canonical `VyMath` URLs for permanent Zenodo DOI archival.

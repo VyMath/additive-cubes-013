@@ -30,10 +30,10 @@ On the CCSS fixed point $\mathbf{w} = \varphi^\omega(0)$ ($\varphi(0)=03, \varph
 - $\tau_W(3) = \mathtt{10030}$ (length $5$, sum $4$)
 - $\tau_W(4) = \mathtt{01101103101}$ (length $11$, sum $9$)
 
-## Proof Mechanism (100× Backward-Invariant Compression for Pure-Kernel Lean 4)
+## Proof Mechanism (13.97× total-state (102.7× 2D-table-only) Backward-Invariant Compression for Pure-Kernel Lean 4)
 Rather than formalizing the full 102,519-state 2D forward BFS automaton, `AdditiveCubes013.lean`:
 1. Proves all spectral bounds on the incidence matrix $M$ ($x^4 - x^3 - 2x^2 + 2x - 1$) directly inside Lean using Mathlib's `intermediate_value_Icc` and rational approximate inverses (zero floating-point or external interval-arithmetic trust, and zero external dependence on CCSS 2014).
-2. Over-approximates 1D reachability independently on $u$ and $v$ (`r1Tree`: 526 nodes / 6,092 triples, dropping $u+v \in U$), computes the 1D terminal slice (`z1Tree`: 50 nodes / 249 triples), and verifies a **998-state** 2D backward-closed invariant (`rbTree`: 456 nodes) containing all terminal states in $R_1 \times_c R_1$ and disjoint from all 9 seeds (>100× state-space compression).
+2. Over-approximates 1D reachability independently on $u$ and $v$ (`r1Tree`: 526 nodes / 6,092 triples, dropping $u+v \in U$), computes the 1D terminal slice (`z1Tree`: 50 nodes / 249 triples), and verifies a **998-state** 2D backward-closed invariant (`rbTree`: 456 nodes) containing all terminal states in $R_1 \times_c R_1$ and disjoint from all 9 seeds (>13.97× total-state (102.7× 2D-table-only) state-space compression).
 3. Executes all finite certificate checks by pure-kernel `rfl` over GMP-accelerated `Nat` arithmetic (`NatTree`), avoiding both `native_decide` and slow `Nat.bitwise`.
 
 ## Formal Verification Scope & Computational Evidence
@@ -54,3 +54,16 @@ Rather than formalizing the full 102,519-state 2D forward BFS automaton, `Additi
 ## Date of Public Disclosure
 - Initial public GitHub release (`v1.0.0`, commit `7874d9adda289532e7126a9572d3c4aea067e912`): **2026-12-29T14:43:51Z**.
 - Revised archival release (`v1.1.0`, adding prior-art credit to Jiang 2026-12-24, clean-room Lean build log, standardized evidence suite, and CI): **2026-12-29 UTC**.
+
+
+## Audited Compression-Ratio Accounting (`v1.2.0` Correction)
+Earlier releases (`v1.0.0`–`v1.1.1`) advertised a `"100×"` compression ratio (`102,519 → 998`). A strict same-metric audit (`2026-12-30`) showed that `998` counts **only** the 2D backward-closed table `rbTree` while omitting the two 1D certificate tables (`r1Tree` and `z1Tree`) required by the Lean 4 proof, and compares different search boxes (`U_py` vs. `InU`):
+
+| Metric / Definition | Forward / Uncompressed Baseline | Lean 4 Certificate (`AdditiveCubes013.lean`) | Exact Ratio |
+|---|---:|---:|---:|
+| **Total certificate states (same-metric total)** | `102,519` (2D forward BFS in tight box `U_py`) | **`7,339`** (`6,092` `r1Tree` + `249` `z1Tree` + `998` `rbTree`) | **13.97×** |
+| **Total BST keys / table nodes** | `22,328` distinct `(u,v)` keys in `U_py` | **`1,032`** (`526` `r1Tree` + `50` `z1Tree` + `456` `rbTree`) | **21.6×** |
+| **Lean's own decoupled 2D product `R₁ ×_c R₁` vs. total Lean cert** | `2,438,723` states in Lean's looser box `InU` | **`7,339`** total Lean certificate states | **332×** |
+| **2D table alone (qualified only; NOT standalone)** | `102,519` 2D forward BFS states | `998` `rbTree` states *(requires `6,341` additional 1D states)* | **102.7×** *(2D table only)* |
+
+All certificate soundness proofs in `AdditiveCubes013.lean` remain unchanged and 100% pure-kernel verified (`0 sorry`, `0 native_decide`, standard axioms only).
