@@ -1,5 +1,7 @@
 # Pure-Kernel Lean 4 Formal Proof of Additive-Cube Avoidance over `{0, 1, 3}` and `{0, 2, 3}`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25777475.svg)](https://doi.org/10.5281/zenodo.25777475)
+
 This repository contains an independent non-uniform morphism witness and **the first self-contained, pure-kernel Lean 4 formal proof** (`lean/MathProof/AdditiveCubes013.lean`, **2,850 lines**, `0 sorry`, `0 native_decide`, strictly `[propext, Classical.choice, Quot.sound]`) that additive cubes are avoidable over $\{0, 1, 3\}$ and $\{0, 2, 3\}$, verified via a **100× 1D-forward / 2D-backward automaton invariant compression** (`102,519 → 998` states) without external floating-point or interval arithmetic in the trusted computing base.
 
 ## Important Prior-Art Attribution (Added in v1.1.0)
