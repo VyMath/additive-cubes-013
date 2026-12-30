@@ -2,7 +2,7 @@
 
 ## 1. Clean-Room Lean 4 Verification (~5 min on 2 CPU cores)
 ```bash
-git clone https://github.com/Vvynot/additive-cubes-013.git
+git clone https://github.com/VyMath/additive-cubes-013.git
 cd additive-cubes-013/lean
 lake exe cache get
 lake build MathProof.AdditiveCubes013

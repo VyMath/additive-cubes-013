@@ -2,6 +2,11 @@
 
 Git history and `v1.0.0` are preserved unmodified. All corrections are disclosed via new commits and versioned releases.
 
+## [1.1.1] - 2026-12-30
+- Transferred repository from `Vvynot/additive-cubes-013` to `VyMath/additive-cubes-013` (GitHub permanently redirects the original URL; full commit and prior release history preserved unchanged).
+- Added `.zenodo.json` (`upload_type: "software"`, MIT license, scope boundaries, provenance, and AI-role disclosure) and updated `CITATION.cff` / `README.md` / `REPRODUCIBILITY.md` to canonical `VyMath` URLs for permanent Zenodo DOI archival.
+- Regenerated `SHA256SUMS`. No changes to Lean 4 proofs, C++ provers/verifiers, or mathematical theorems.
+
 ## [1.1.0] - 2026-12-29
 ### Prior-Art Attribution & Documentation Corrections
 - **Formally credited Yuxuan Jiang (2026-12-24)** (`LeBronzeAge/additive-cube-avoidance`, `doi:10.5281/zenodo.25592797`, `hexagon:2612.07100`) for mathematical priority on the existence of an additive-cube-free infinite word over $\{0, 1, 3\}$ and $\{0, 2, 3\}$ and the general non-AP ternary corollary.
